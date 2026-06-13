@@ -844,7 +844,7 @@ void GRACEFSRadialFunction::setuplookupRadspline() {
                              dfr.get_data(), deltaSplineBins, rcut);
 }
 
-void GRACEFSRadialFunction::evaluate(DOUBLE_TYPE r, SPECIES_TYPE mu_i, SPECIES_TYPE mu_j) {
+void GRACEFSRadialFunction::evaluate_raw(DOUBLE_TYPE r) {
     splines_gk.calcSplines(r);
     for (NS_TYPE nr = 0; nr < nradbasemax; nr++) {
         gr(nr) = splines_gk.values(nr);
@@ -857,6 +857,10 @@ void GRACEFSRadialFunction::evaluate(DOUBLE_TYPE r, SPECIES_TYPE mu_i, SPECIES_T
         fr.get_data(ind) = splines_rnl.values.get_data(ind);
         dfr.get_data(ind) = splines_rnl.derivatives.get_data(ind);
     }
+}
+
+void GRACEFSRadialFunction::evaluate(DOUBLE_TYPE r, SPECIES_TYPE mu_i, SPECIES_TYPE mu_j) {
+    evaluate_raw(r);
 
     //multiply by Z
     for (int n = 0; n < nradmax; n++) {

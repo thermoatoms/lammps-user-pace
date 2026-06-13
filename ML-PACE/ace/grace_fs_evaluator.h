@@ -92,6 +92,11 @@ public:
 
     void evaluate(DOUBLE_TYPE r, SPECIES_TYPE mu_i, SPECIES_TYPE mu_j);
 
+    // same as evaluate(), but WITHOUT the trailing fr *= Z(mu_j, n) chemical
+    // embedding multiply — caller applies its own per-neighbour Z weighting.
+    // Used by the alchemical evaluator (grace_fs_alch_evaluator).
+    void evaluate_raw(DOUBLE_TYPE r);
+
     void simplified_bessel(DOUBLE_TYPE rc, DOUBLE_TYPE x);
 
     void radbase(DOUBLE_TYPE lam, DOUBLE_TYPE cut, DOUBLE_TYPE dcut, string radbasename, DOUBLE_TYPE r,
